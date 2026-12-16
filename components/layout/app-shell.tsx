@@ -6,7 +6,7 @@ import { TooltipProvider } from '@/components/ui/tooltip'
 import { AppHeader } from './app-header'
 import { AppSidebar, SidebarContent } from './app-sidebar'
 
-export function AppShell({ children }: { children: React.ReactNode }) {
+export function AppShell({ children, demoMode = false }: { children: React.ReactNode; demoMode?: boolean }) {
   const [collapsed, setCollapsed] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
 
@@ -21,6 +21,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </SheetContent>
         </Sheet>
         <div className="flex min-w-0 flex-1 flex-col">
+          {demoMode ? (
+            <div role="status" className="flex min-h-9 items-center justify-center gap-2 bg-amber-100 px-3 text-center text-xs font-semibold text-amber-950">
+              <span>DEMO MODE</span>
+              <span className="font-normal">Illustrative data only · Not signed in · No changes are persisted</span>
+            </div>
+          ) : null}
           <AppHeader onOpenMobileNav={() => setMobileOpen(true)} />
           <main id="main" className="min-h-0 flex-1 overflow-y-auto">
             {children}
